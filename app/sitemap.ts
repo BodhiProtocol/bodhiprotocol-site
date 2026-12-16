@@ -10,7 +10,6 @@ import {
   slugifyTerm,
 } from "@/lib/essays";
 import { getAllPlaybooks } from "@/lib/ba-playbooks";
-import { getAllPlaybooksPtBr } from "@/lib/ba-playbooks-pt-br";
 import { getAllGreatMinds } from "@/lib/great-minds";
 import { getAllInvisibleBusinesses } from "@/lib/invisible-businesses";
 import { MIN_INDEXED_TAG_ESSAYS } from "@/lib/seo";
@@ -39,14 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const minds = getAllGreatMinds();
   const blueprints = getAllBlueprints();
   const playbooks = getAllPlaybooks();
-  const playbooksPtBr = getAllPlaybooksPtBr();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     entry("", latest([...essays, ...episodes, ...minds, ...blueprints, ...playbooks])),
     entry("/essays", latest(essays)),
     entry("/essays/map", latest(essays)),
     entry("/ba-playbooks", latest(playbooks)),
-    entry("/pt-br/ba-playbooks", latest(playbooksPtBr)),
     entry("/great-minds", latest(minds)),
     entry("/invisible-businesses", latest(episodes)),
     entry("/lighthouse", latest(blueprints)),
@@ -99,10 +96,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/ba-playbooks/${guide.slug}`, new Date(guide.date)),
   );
 
-  const playbookPtBrRoutes = playbooksPtBr.map((guide) =>
-    entry(`/pt-br/ba-playbooks/${guide.slug}`, new Date(guide.date)),
-  );
-
   const greatMindRoutes = minds.map((mind) =>
     entry(`/great-minds/${mind.slug}`, new Date(mind.date)),
   );
@@ -117,6 +110,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...greatMindRoutes,
     ...blueprintRoutes,
     ...playbookRoutes,
-    ...playbookPtBrRoutes,
   ];
 }

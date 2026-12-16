@@ -6,6 +6,8 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 
+import { redirects } from "./redirects.mjs";
+
 const SERVER_ONLY = ["app/api", "app/admin", "middleware.ts"];
 const STASH = ".static-export-stash";
 
@@ -36,10 +38,10 @@ try {
 }
 
 if (status === 0) {
-  // Mirrors redirects() in next.config.ts, in Cloudflare Pages' _redirects format.
+  // Same list next.config.ts uses, in Cloudflare's _redirects format.
   writeFileSync(
     "out/_redirects",
-    ["/labs /tools 301", "/navigator /lighthouse#suggested-path 301", ""].join("\n"),
+    [...redirects.map(({ source, destination }) => `${source} ${destination} 301`), ""].join("\n"),
   );
   // OG images are exported as extension-less `opengraph-image` files; without an
   // explicit type, link-preview bots (WhatsApp, LinkedIn) may refuse them.
