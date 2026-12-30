@@ -20,12 +20,6 @@ export const metadata: Metadata = {
   description,
   alternates: {
     canonical: "/ba-playbooks",
-    languages: {
-      en: "/ba-playbooks",
-      "pt-BR": "/pt-br/ba-playbooks",
-      pt: "/pt-br/ba-playbooks",
-      "x-default": "/ba-playbooks",
-    },
   },
   openGraph: {
     type: "website",

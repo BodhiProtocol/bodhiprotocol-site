@@ -25,7 +25,7 @@ Content is organized into a small number of series, each with its own landing pa
 - [Invisible Businesses](https://bodhiprotocol.com/invisible-businesses): the hidden mechanics behind companies like Amazon, NVIDIA, Visa, and Disney, each with a bespoke diagram of its actual business mechanic.
 - [Great Minds](https://bodhiprotocol.com/great-minds): how history's great thinkers actually thought, through bespoke visual breakdowns of their mental models.
 - [Project Lighthouse](https://bodhiprotocol.com/lighthouse): a blueprint curriculum connecting concepts into a guided learning path.
-- [BA Playbooks](https://bodhiprotocol.com/ba-playbooks): practical, scenario-driven guides for real BA situations (also available in Portuguese at /pt-br/ba-playbooks).
+- [BA Playbooks](https://bodhiprotocol.com/ba-playbooks): practical, scenario-driven guides for real BA situations.
 
 ## Tools and practice
 

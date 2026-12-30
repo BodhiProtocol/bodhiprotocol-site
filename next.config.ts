@@ -5,6 +5,8 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 
+import { redirects as permanentRedirects } from "./scripts/redirects.mjs";
+
 // `npm run build:static` sets this to produce a plain-files site (out/) that any
 // static host can serve, e.g. Cloudflare Pages. Server-only features (admin,
 // /api, middleware) are left out of that build -- see scripts/build-static.mjs.
@@ -23,10 +25,12 @@ const nextConfig: NextConfig = {
 };
 
 async function redirects() {
-  return [
-    { source: "/labs", destination: "/tools", permanent: true },
-    { source: "/navigator", destination: "/lighthouse#suggested-path", permanent: true },
-  ];
+  // Next spells Cloudflare's trailing "*" splat as ":path*".
+  return permanentRedirects.map(({ source, destination }) => ({
+    source: source.replace(/\/\*$/, "/:path*"),
+    destination,
+    permanent: true,
+  }));
 }
 
 const withMDX = createMDX({

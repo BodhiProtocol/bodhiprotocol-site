@@ -36,7 +36,6 @@ import {
   getRelatedPlaybooks,
 } from "@/lib/ba-playbooks";
 import { playbookRecommendations } from "@/lib/content-relations";
-import { getPtBrSlugForEnSlug } from "@/lib/ba-playbooks-i18n";
 import { pageTitle } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -100,7 +99,6 @@ export async function generateMetadata({ params }: PlaybookPageProps): Promise<M
 
   const seoTitle = guide.seoTitle ?? guide.title;
   const seoDescription = guide.seoDescription ?? guide.description;
-  const ptBrSlug = getPtBrSlugForEnSlug(guide.slug);
 
   return {
     title: pageTitle(seoTitle),
@@ -108,14 +106,6 @@ export async function generateMetadata({ params }: PlaybookPageProps): Promise<M
     authors: [{ name: guide.author }],
     alternates: {
       canonical: `/ba-playbooks/${guide.slug}`,
-      languages: ptBrSlug
-        ? {
-            en: `/ba-playbooks/${guide.slug}`,
-            "pt-BR": `/pt-br/ba-playbooks/${ptBrSlug}`,
-            pt: `/pt-br/ba-playbooks/${ptBrSlug}`,
-            "x-default": `/ba-playbooks/${guide.slug}`,
-          }
-        : undefined,
     },
     openGraph: {
       title: seoTitle,

@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/shared/json-ld";
 import { Tracker } from "@/components/analytics/tracker";
+import { CloudflareWebAnalytics } from "@/components/analytics/cloudflare-web-analytics";
 import { AdminShortcut } from "@/components/admin/admin-shortcut";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -111,6 +112,8 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          {/* Live-site page views (static export on Cloudflare). */}
+          {isStaticExport && <CloudflareWebAnalytics />}
           {/* Server-backed (Vercel Analytics, /api/collect, /admin) -- absent from the static build. */}
           {!isStaticExport && (
             <>
